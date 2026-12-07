@@ -17,5 +17,5 @@ class LMS:
 for i in [1, 2, 3]:
     fs, d = wavfile.read(f"noise_{i}.wav")
     _, x = wavfile.read(f"signal_and_noise_{i}.wav")
-    out = LMS(N=32, mu=0.01).run(d / 32768.0, x / 32768.0)
+    out = LMS(N=64, mu=0.01).run(d / 32768.0, x / 32768.0)
     wavfile.write(f"cleaned_{i}.wav", fs, (out * 32767).astype(np.int16))
